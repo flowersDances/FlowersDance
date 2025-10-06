@@ -1,0 +1,48 @@
+extends Node2D
+
+@onready var points:Points = get_node("/root/Board_v2/Points")
+@onready var pieces:Pieces = get_node("/root/Board_v2/Pieces")
+@onready var game:ChineseChess = get_node("/root/Board_v2")
+@onready var validator:ValidatorController = get_node("/root/Board_v2/ValidateController")
+var selected_piece:PieceV2
+var selected_pos:Vector2
+var defult_pos:Vector2=Vector2(-1,-1)
+
+func _ready() -> void:
+	pieces.selected_piece_signal.connect(_on_select_piece)
+	points.select_grid_signal.connect(_on_select_grid)
+
+	selected_pos=defult_pos
+	
+func _on_select_piece(piece:PieceV2) ->void:
+	if (game.current_turn==piece.side): 
+		selected_piece=piece
+		pieces.update_piece_signal.emit(piece,true)
+
+func _on_select_grid(point:Point) -> void:
+	if selected_piece:
+		selected_pos=point.position
+		handle(selected_piece,selected_pos)
+
+@warning_ignore("unused_parameter")
+func handle(select_piece:PieceV2,select_pos:Vector2) -> void:
+	if !selected_piece or selected_pos==defult_pos: return
+	move_target(selected_pos)
+	
+
+func move_target(pos:Vector2) -> void:
+	if selected_piece.position == pos:return
+	# 检查当前区域是否有本方棋子
+	var findPiece:PieceV2 = pieces.find_piece(pos)
+	if not findPiece or findPiece.side != selected_piece.side:
+		# 检查棋子移动规则
+		var from_pos=BoardCommon.pos_to_grid_pos(selected_piece.position)
+		var tar_pos=BoardCommon.pos_to_grid_pos(pos)
+		var isValidator:bool = validator.validate_piece(selected_piece,from_pos,tar_pos)
+		if isValidator:
+			selected_piece.position = pos
+			if findPiece: 
+				findPiece.queue_free()
+			selected_piece=null
+			selected_pos=defult_pos
+			game.change_turn()

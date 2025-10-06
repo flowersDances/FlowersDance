@@ -1,0 +1,28 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="ChineseChess"
+run/main_scene="uid://dfxxon84stct3"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+BoardCommon="*res://Board/Script/BoardCommon.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray()
+
+[global_group]
+
+Piece="棋子"

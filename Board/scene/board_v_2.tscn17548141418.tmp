@@ -1,0 +1,26 @@
+[gd_scene load_steps=7 format=3 uid="uid://dfxxon84stct3"]
+
+[ext_resource type="Script" uid="uid://c58a34e63a53q" path="res://Board/Game.gd" id="1_fo7yq"]
+[ext_resource type="Script" uid="uid://d07a05xira7wf" path="res://Scripts/Boardv2.gd" id="2_jkwfu"]
+[ext_resource type="Script" uid="uid://32yffqybv7eq" path="res://Board/points.gd" id="3_i4ssu"]
+[ext_resource type="Script" uid="uid://bdqyjrgd0ryxq" path="res://Board/pieces.gd" id="4_4m2qj"]
+[ext_resource type="Script" uid="uid://b5vkqodd3hymg" path="res://Board/scene/move_controller.gd" id="5_jkwfu"]
+[ext_resource type="Script" uid="uid://413u58o8g736" path="res://Board/scene/validate_controller.gd" id="6_i4ssu"]
+
+[node name="Board_v2" type="Node2D"]
+script = ExtResource("1_fo7yq")
+
+[node name="Board" type="Node2D" parent="."]
+script = ExtResource("2_jkwfu")
+
+[node name="Points" type="Node2D" parent="."]
+script = ExtResource("3_i4ssu")
+
+[node name="Pieces" type="Node2D" parent="."]
+script = ExtResource("4_4m2qj")
+
+[node name="MoveController" type="Node2D" parent="."]
+script = ExtResource("5_jkwfu")
+
+[node name="ValidateController" type="Node2D" parent="."]
+script = ExtResource("6_i4ssu")

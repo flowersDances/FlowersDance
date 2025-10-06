@@ -1,0 +1,40 @@
+[gd_scene load_steps=10 format=3 uid="uid://csh13aeoi46yg"]
+
+[ext_resource type="Script" uid="uid://dvsxbtkmilrba" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cmqvaxrif61wp" path="res://Scenes/board.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cb0edh17hisrp" path="res://Scenes/board_grid_area.tscn" id="2_kek77"]
+[ext_resource type="PackedScene" uid="uid://cfjg30f5e4r83" path="res://Scenes/piece_manager.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b3l6fxden3cxe" path="res://Scenes/game_manager.tscn" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://dversstjrbs7n" path="res://Scenes/board_manager.tscn" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://c370chd0rnjox" path="res://Scenes/chess_controller.tscn" id="6_5vw27"]
+[ext_resource type="PackedScene" uid="uid://bucf7bfay55dy" path="res://Scenes/UI.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://bx6ojls7uynai" path="res://Scenes/move_validator.tscn" id="9_kek77"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0xm2m")
+
+[node name="Board" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="PieceManager" parent="." node_paths=PackedStringArray("gameManager", "boardGridArea", "boardManager", "moveValidator") instance=ExtResource("3_h2yge")]
+gameManager = NodePath("../GameManager")
+boardGridArea = NodePath("../BoardGridArea")
+boardManager = NodePath("../BoardManager")
+moveValidator = NodePath("../MoveValidator")
+
+[node name="GameManager" parent="." node_paths=PackedStringArray("ui") instance=ExtResource("4_7mycd")]
+ui = NodePath("../Control")
+
+[node name="BoardManager" parent="." instance=ExtResource("5_272bh")]
+
+[node name="ChessController" parent="." instance=ExtResource("6_5vw27")]
+
+[node name="BoardGridArea" parent="." node_paths=PackedStringArray("boardManager") instance=ExtResource("2_kek77")]
+boardManager = NodePath("../BoardManager")
+
+[node name="Control" parent="." instance=ExtResource("7_272bh")]
+process_mode = 4
+offset_right = 1154.0
+offset_bottom = 648.0
+
+[node name="MoveValidator" parent="." node_paths=PackedStringArray("boardManager") instance=ExtResource("9_kek77")]
+boardManager = NodePath("../BoardManager")
