@@ -18,6 +18,17 @@ enum TYPE {
 	SOLDIER ## 兵/卒
 }
 
+## 棋子价值
+const PIECE_VALUES={
+	TYPE.GENERAL:1000,
+	TYPE.ADVISOR:20,
+	TYPE.ELEPHANT:20,
+	TYPE.HORSE:40,
+	TYPE.CHARIOT:90,
+	TYPE.CANNON:45,
+	TYPE.SOLDIER:10
+}
+
 func  _ready() -> void:
 	center_offset()
 

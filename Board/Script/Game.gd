@@ -7,6 +7,9 @@ var current_turn: BoardCommon.TURN #当前回合
 
 func _ready() -> void:
 	current_turn=BoardCommon.TURN.RED
+	#接收场景数据
+	var game_data = Global.scene_data_manager.get_scene_data("chess_game")
+	print(game_data)
 
 #父级处理输入
 func _input(event):

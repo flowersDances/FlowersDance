@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="ChineseChess"
-run/main_scene="uid://dfxxon84stct3"
+run/main_scene="uid://co2jl05ds8gat"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 BoardCommon="*res://Board/Script/BoardCommon.gd"
+Global="*res://Autoload/Global.gd"
 
 [editor_plugins]
 
