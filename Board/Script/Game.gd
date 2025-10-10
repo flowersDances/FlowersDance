@@ -4,12 +4,15 @@ class_name ChineseChess
 
 var turn_count:int # 回合数
 var current_turn: BoardCommon.TURN #当前回合
-
+var data:Resource=preload("res://Resource/EvaluateTables.gd")
 func _ready() -> void:
 	current_turn=BoardCommon.TURN.RED
 	#接收场景数据
 	var game_data = Global.scene_data_manager.get_scene_data("chess_game")
 	print(game_data)
+	data.duplicate()
+	
+	
 
 #父级处理输入
 func _input(event):
