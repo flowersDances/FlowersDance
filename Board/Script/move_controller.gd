@@ -4,11 +4,14 @@ extends Node2D
 @onready var pieces:Pieces = get_node("/root/Board_v2/Pieces")
 @onready var game:ChineseChess = get_node("/root/Board_v2")
 @onready var validator:ValidatorController = get_node("/root/Board_v2/ValidateController")
+@onready var gameEvaluationResource:Resource = preload("res://Board/Script/game_evaluation.gd")
+
 var selected_piece:PieceV2
 var selected_pos:Vector2
 var defult_pos:Vector2=Vector2(-1,-1)
-
+var gameEvaluation:GameEvaluation ## 游戏局势
 func _ready() -> void:
+	gameEvaluation=gameEvaluationResource.new()
 	pieces.selected_piece_signal.connect(_on_select_piece)
 	points.select_grid_signal.connect(_on_select_grid)
 
@@ -38,8 +41,10 @@ func move_target(pos:Vector2) -> void:
 		# 检查棋子移动规则
 		var from_pos=BoardCommon.pos_to_grid_pos(selected_piece.position)
 		var tar_pos=BoardCommon.pos_to_grid_pos(pos)
+
 		var isValidator:bool = validator.validate_piece(selected_piece,from_pos,tar_pos)
 		if isValidator:
+			gameEvaluation.move_score(selected_piece.side,selected_piece.type,from_pos,tar_pos)
 			selected_piece.position = pos
 			if findPiece: 
 				findPiece.queue_free()

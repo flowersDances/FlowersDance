@@ -1,19 +1,14 @@
 extends Node2D
 class_name ChineseChess
 
-
-var turn_count:int # 回合数
-var current_turn: BoardCommon.TURN #当前回合
-var data:Resource=preload("res://Resource/EvaluateTables.gd")
+var turn_count: int # 回合数
+var current_turn: BoardCommon.TURN # 当前回合
 func _ready() -> void:
-	current_turn=BoardCommon.TURN.RED
+	current_turn = BoardCommon.TURN.RED
 	#接收场景数据
 	var game_data = Global.scene_data_manager.get_scene_data("chess_game")
 	print(game_data)
-	data.duplicate()
 	
-	
-
 #父级处理输入
 func _input(event):
 	if event is InputEventMouseButton and event.pressed:
@@ -26,7 +21,7 @@ func check_all_areas_at_position(pos: Vector2):
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsPointQueryParameters2D.new()
 	query.position = pos
-	query.collision_mask = 0xFFFFFFFF  # 检查所有碰撞层
+	query.collision_mask = 0xFFFFFFFF # 检查所有碰撞层
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 	
@@ -38,6 +33,6 @@ func check_all_areas_at_position(pos: Vector2):
 			if area.has_method("on_click"):
 				area.on_click()
 
-func change_turn()-> void:
-	if current_turn==BoardCommon.TURN.RED: current_turn=BoardCommon.TURN.BLACK
-	else: current_turn=BoardCommon.TURN.RED
+func change_turn() -> void:
+	if current_turn == BoardCommon.TURN.RED: current_turn = BoardCommon.TURN.BLACK
+	else: current_turn = BoardCommon.TURN.RED

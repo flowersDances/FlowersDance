@@ -1,13 +1,19 @@
 extends Node2D
 
-var unit_size = Vector2i(60,60)
-var map_size = Vector2i(8,10)
+var unit_size = Vector2i(60, 60)
+var map_size = Vector2i(8, 10)
 var offset = Vector2i.ZERO
-
+## 回合 / 红方黑方
 enum TURN {
-	RED, ##红方
-	BLACK ##黑方
-} #回合
+	RED, ## 红方
+	BLACK ## 黑方
+} 
+# 回合 / 红方黑方名称
+const TURN_NAMES = {
+	TURN.RED: "RED",
+	TURN.BLACK: "BLACK"
+}
+## 棋子类型
 enum TYPE {
 	GENERAL, ## 将/帅
 	ADVISOR, ## 士/仕
@@ -17,19 +23,29 @@ enum TYPE {
 	CANNON, ## 炮
 	SOLDIER ## 兵/卒
 }
-
-## 棋子价值
-const PIECE_VALUES={
-	TYPE.GENERAL:1000,
-	TYPE.ADVISOR:20,
-	TYPE.ELEPHANT:20,
-	TYPE.HORSE:40,
-	TYPE.CHARIOT:90,
-	TYPE.CANNON:45,
-	TYPE.SOLDIER:10
+## 棋子类型名称
+const TYPE_NAMES = {
+	TYPE.GENERAL: "GENERAL",
+	TYPE.ADVISOR: "ADVISOR",
+	TYPE.ELEPHANT: "ELEPHANT",
+	TYPE.HORSE: "HORSE",
+	TYPE.CHARIOT: "CHARIOT",
+	TYPE.CANNON: "CANNON",
+	TYPE.SOLDIER: "SOLDIER"
 }
 
-func  _ready() -> void:
+## 棋子价值
+const PIECE_VALUES = {
+	TYPE.GENERAL: 1000,
+	TYPE.ADVISOR: 20,
+	TYPE.ELEPHANT: 20,
+	TYPE.HORSE: 40,
+	TYPE.CHARIOT: 90,
+	TYPE.CANNON: 45,
+	TYPE.SOLDIER: 10
+}
+
+func _ready() -> void:
 	center_offset()
 
 # 居中偏移
@@ -41,10 +57,10 @@ func center_offset() -> void:
 	)
 
 ## 全局作边换网格坐标
-func pos_to_grid_pos(pos:Vector2) -> Vector2i:
-	pos.x=pos.x-offset.x
-	pos.y=pos.y-offset.y
-	var x=int(pos.x)/unit_size.x
-	var y=int(pos.y)/unit_size.y
-	if y>4: y-=1
-	return Vector2i(x,y)
+func pos_to_grid_pos(pos: Vector2) -> Vector2i:
+	pos.x = pos.x - offset.x
+	pos.y = pos.y - offset.y
+	var x = int(pos.x) / unit_size.x
+	var y = int(pos.y) / unit_size.y
+	if y > 4: y -= 1
+	return Vector2i(x, y)
