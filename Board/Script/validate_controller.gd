@@ -185,10 +185,10 @@ func elephantControl(piece: PieceV2, from_pos: Vector2i, target_pos: Vector2i, p
 func isInOwnTerritory(pos: Vector2i, side: BoardCommon.TURN) -> bool:
 	# 红方（相）只能在己方领地（棋盘下方）
 	if side == BoardCommon.TURN.RED:
-		return pos.y >= 5  # y坐标5-9为红方领地
+		return pos.y <= 4  # y坐标0-4为红方领地
 	# 黑方（象）只能在己方领地（棋盘上方）
 	elif side == BoardCommon.TURN.BLACK:
-		return pos.y <= 4  # y坐标0-4为黑方领地
+		return pos.y >= 5  # y坐标5-9为黑方领地
 	return false
 
 func generalControl(piece: PieceV2, from_pos: Vector2i, target_pos: Vector2i) -> bool:
