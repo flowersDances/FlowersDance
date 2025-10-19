@@ -44,9 +44,11 @@ func move_target(pos:Vector2) -> void:
 
 		var isValidator:bool = validator.validate_piece(selected_piece,from_pos,tar_pos)
 		if isValidator:
+			# 计算移动得分
 			gameEvaluation.move_score(selected_piece.side,selected_piece.type,from_pos,tar_pos)
 			selected_piece.position = pos
 			if findPiece: 
+				gameEvaluation._on_calculate_piece_died(findPiece.side,findPiece.type)
 				findPiece.queue_free()
 			selected_piece=null
 			selected_pos=defult_pos
