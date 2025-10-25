@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3 uid="uid://ptlwqtsxtpbn"]
+
+[ext_resource type="Script" uid="uid://dohhdaekibfne" path="res://Board/scene/dialog.gd" id="1_nm6e0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrx5h"]
+bg_color = Color(0.16821998, 0.16822001, 0.16821998, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+shadow_color = Color(0, 0, 0, 0.5019608)
+shadow_size = 20
+shadow_offset = Vector2(5, 10)
+
+[node name="Dialog" type="Panel"]
+offset_right = 600.0
+offset_bottom = 500.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mrx5h")
+script = ExtResource("1_nm6e0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -64.0
+offset_right = 36.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 80
+
+[node name="Context" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "胜利"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="RestartButton" type="Button" parent="VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "重新开始"
+
+[node name="OptionButton" type="Button" parent="VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "设置"
+
+[node name="BackButton" type="Button" parent="VBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "返回"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dfxxon84stct3"]
+[gd_scene load_steps=11 format=3 uid="uid://dfxxon84stct3"]
 
 [ext_resource type="Script" uid="uid://c58a34e63a53q" path="res://Board/Script/Game.gd" id="1_fo7yq"]
 [ext_resource type="Script" uid="uid://d07a05xira7wf" path="res://Board/Script/Boardv2.gd" id="2_jkwfu"]
@@ -8,6 +8,10 @@
 [ext_resource type="Script" uid="uid://413u58o8g736" path="res://Board/Script/validate_controller.gd" id="6_i4ssu"]
 [ext_resource type="Script" uid="uid://djef2req7jiko" path="res://Board/scene/control.gd" id="7_4m2qj"]
 [ext_resource type="PackedScene" uid="uid://c0i8ie6ldw01t" path="res://Animation/AnimationManager.tscn" id="8_mrx5h"]
+[ext_resource type="PackedScene" uid="uid://ptlwqtsxtpbn" path="res://Board/scene/dialog.tscn" id="9_wls1y"]
+
+[sub_resource type="Theme" id="Theme_mrx5h"]
+Panel/colors/_1 = Color(0, 0, 0, 1)
 
 [node name="Board_v2" type="Node2D"]
 script = ExtResource("1_fo7yq")
@@ -27,7 +31,11 @@ script = ExtResource("5_jkwfu")
 [node name="ValidateController" type="Node2D" parent="."]
 script = ExtResource("6_i4ssu")
 
+[node name="AnimationManager" parent="." instance=ExtResource("8_mrx5h")]
+position = Vector2(576, 324)
+
 [node name="Control" type="Control" parent="."]
+process_mode = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,6 +47,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(522, 0)
 mouse_force_pass_scroll_events = false
+theme = SubResource("Theme_mrx5h")
 script = ExtResource("7_4m2qj")
 
 [node name="GridContainer" type="GridContainer" parent="Control"]
@@ -76,7 +85,7 @@ horizontal_alignment = 1
 [node name="RedScoreValue" type="Label" parent="Control/GridContainer/RedInfo/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "6d"
+text = "0"
 horizontal_alignment = 1
 
 [node name="MiddleInfo" type="BoxContainer" parent="Control/GridContainer"]
@@ -107,8 +116,20 @@ horizontal_alignment = 1
 [node name="BlackScoreValue" type="Label" parent="Control/GridContainer/BlackInfo3/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "80"
+text = "0"
 horizontal_alignment = 1
 
-[node name="AnimationManager" parent="." instance=ExtResource("8_mrx5h")]
-position = Vector2(576, 324)
+[node name="Dialog" parent="Control" instance=ExtResource("9_wls1y")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2

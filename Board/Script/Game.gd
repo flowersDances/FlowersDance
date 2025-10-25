@@ -12,8 +12,6 @@ func _ready() -> void:
 	#接收场景数据
 	var game_data = Global.scene_data_manager.get_scene_data("chess_game")
 	print(game_data)
-	GlobalSignals.animation_player_signal.emit("Check")
-	
 #父级处理输入
 func _input(event):
 	if event is InputEventMouseButton and event.pressed:

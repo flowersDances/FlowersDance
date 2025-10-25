@@ -3,6 +3,7 @@ extends Node2D
 @onready var points:Points = get_node("/root/Board_v2/Points")
 @onready var pieces:Pieces = get_node("/root/Board_v2/Pieces")
 @onready var game:ChineseChess = get_node("/root/Board_v2")
+@onready var animationManager:AnimationManager = get_node("/root/Board_v2/AnimationManager")
 @onready var validator:ValidatorController = get_node("/root/Board_v2/ValidateController")
 @onready var gameEvaluationResource:Resource = preload("res://Board/Script/game_evaluation.gd")
 @onready var isIncheckResource:Resource = preload("res://Board/Script/IsInCheck.gd")
@@ -54,9 +55,13 @@ func move_target(pos:Vector2) -> void:
 			selected_piece.position = pos
 			# 检查将军状态
 			isInCheck.set_validator(validator) # 移动校验
-			isInCheck.check_in_check(selected_piece.side,pieces)
+			var is_check:bool = isInCheck.check_any_check(selected_piece.side,pieces) # 检查是否叫将
+			if is_check: GlobalSignals.animation_player_signal.emit("Check") # 播放动画
 			if findPiece: 
 				gameEvaluation._on_calculate_piece_died(findPiece.side,findPiece.type)
+				## 检查被吃掉的棋子是否是将/帅
+				if findPiece.type==BoardCommon.TYPE.GENERAL:
+					GlobalSignals.game_status_game_over_signal.emit(selected_piece.side)
 				findPiece.queue_free()
 			selected_piece=null
 			selected_pos=defult_pos
