@@ -25,11 +25,14 @@ func _on_calculateRate(side: BoardCommon.TURN) -> void:
 	if ((blackScore + redScore) == 0): return
 	match side:
 		BoardCommon.TURN.RED:
+			GlobalSignals.label_update_change_score_signal.emit(BoardCommon.TURN.RED,redScore)
 			redWinRate = 1.0 * redScore / (blackScore + redScore) ## 计算红方胜率
 		BoardCommon.TURN.BLACK:
+			GlobalSignals.label_update_change_score_signal.emit(BoardCommon.TURN.BLACK,blackScore)
 			blackWinRate = 1.0 * blackScore / (blackScore + redScore) ## 计算黑方胜率
 	print("红方胜率：", redWinRate, "黑方胜率：", blackWinRate)
 	print("红方得分：", redScore, "黑方得分：", blackScore)
+
 
 ## 移动得分
 func move_score(side: BoardCommon.TURN, type: BoardCommon.TYPE, start_pos: Vector2i, end_pos: Vector2i) -> void:

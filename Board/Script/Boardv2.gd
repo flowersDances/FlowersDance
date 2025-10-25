@@ -73,8 +73,8 @@ func _draw_river() -> void:
 	river_label.add_theme_font_size_override("font_size", 24)
 	
 	var river_pos = Vector2(
-		offset.x + (map_size.x - 1) * unit_size.x / 2 - 100,
-		offset.y + 4.5 * unit_size.y + font_size / 2)
+		offset.x + ((map_size.x - 1) * unit_size.x) / 2.0 - 100,
+		offset.y + 4.5 * unit_size.y + font_size * 0.5)
 	river_label.position = river_pos
 	river_label.size = Vector2(240, font_size)
 	add_child(river_label)

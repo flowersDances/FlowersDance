@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 BoardCommon="*res://Board/Script/BoardCommon.gd"
 Global="*res://Autoload/Global.gd"
+GlobalSignals="*res://Utils/GlobalSignals.gd"
 
 [editor_plugins]
 
