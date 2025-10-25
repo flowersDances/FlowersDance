@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dfxxon84stct3"]
+[gd_scene load_steps=9 format=3 uid="uid://dfxxon84stct3"]
 
 [ext_resource type="Script" uid="uid://c58a34e63a53q" path="res://Board/Script/Game.gd" id="1_fo7yq"]
 [ext_resource type="Script" uid="uid://d07a05xira7wf" path="res://Board/Script/Boardv2.gd" id="2_jkwfu"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b5vkqodd3hymg" path="res://Board/Script/move_controller.gd" id="5_jkwfu"]
 [ext_resource type="Script" uid="uid://413u58o8g736" path="res://Board/Script/validate_controller.gd" id="6_i4ssu"]
 [ext_resource type="Script" uid="uid://djef2req7jiko" path="res://Board/scene/control.gd" id="7_4m2qj"]
+[ext_resource type="PackedScene" uid="uid://c0i8ie6ldw01t" path="res://Animation/AnimationManager.tscn" id="8_mrx5h"]
 
 [node name="Board_v2" type="Node2D"]
 script = ExtResource("1_fo7yq")
@@ -108,3 +109,6 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "80"
 horizontal_alignment = 1
+
+[node name="AnimationManager" parent="." instance=ExtResource("8_mrx5h")]
+position = Vector2(576, 324)

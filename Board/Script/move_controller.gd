@@ -5,13 +5,18 @@ extends Node2D
 @onready var game:ChineseChess = get_node("/root/Board_v2")
 @onready var validator:ValidatorController = get_node("/root/Board_v2/ValidateController")
 @onready var gameEvaluationResource:Resource = preload("res://Board/Script/game_evaluation.gd")
+@onready var isIncheckResource:Resource = preload("res://Board/Script/IsInCheck.gd")
 
 var selected_piece:PieceV2
 var selected_pos:Vector2
 var defult_pos:Vector2=Vector2(-1,-1)
 var gameEvaluation:GameEvaluation ## 游戏局势
+var isInCheck ## 将军检测
+
 func _ready() -> void:
 	gameEvaluation=gameEvaluationResource.new()
+	isInCheck=isIncheckResource.new()
+
 	pieces.selected_piece_signal.connect(_on_select_piece)
 	points.select_grid_signal.connect(_on_select_grid)
 
@@ -47,6 +52,9 @@ func move_target(pos:Vector2) -> void:
 			# 计算移动得分
 			gameEvaluation.move_score(selected_piece.side,selected_piece.type,from_pos,tar_pos)
 			selected_piece.position = pos
+			# 检查将军状态
+			isInCheck.set_validator(validator) # 移动校验
+			isInCheck.check_in_check(selected_piece.side,pieces)
 			if findPiece: 
 				gameEvaluation._on_calculate_piece_died(findPiece.side,findPiece.type)
 				findPiece.queue_free()
