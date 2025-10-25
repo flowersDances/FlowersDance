@@ -3,10 +3,11 @@ class_name IsInCheck
 
 var validate:ValidatorController
 
+## 设置移动校验控制器
 func set_validator(validator:ValidatorController) -> void:
     validate = validator
 
-
+## 检查指定方是否将军或被将军
 func check_any_check(side:BoardCommon.TURN, pieces:Pieces) -> bool:
     var enemy_side = BoardCommon.TURN.BLACK if side == BoardCommon.TURN.RED else BoardCommon.TURN.RED
     

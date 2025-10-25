@@ -66,17 +66,21 @@ func _draw_river() -> void:
 		_create_line(start_point, end_point)
 	
 	# 楚河汉界文字
-	var font_size = 30
+	var font_height = 30
 	var river_label = Label.new()
-	river_label.text = "楚河          汉界"
-	river_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	river_label.text = "楚河                           汉界"
 	river_label.add_theme_font_size_override("font_size", 24)
-	
+	river_label.pivot_offset.x=river_label.size.x/2
+	river_label.pivot_offset.y=river_label.size.y/2
 	var river_pos = Vector2(
 		offset.x + ((map_size.x - 1) * unit_size.x) / 2.0 - 100,
-		offset.y + 4.5 * unit_size.y + font_size * 0.5)
+		offset.y + 4.5 * unit_size.y + font_height * 0.5)
+	
+	
+	
 	river_label.position = river_pos
-	river_label.size = Vector2(240, font_size)
+	river_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	
 	add_child(river_label)
 
 ## 绘制斜线
