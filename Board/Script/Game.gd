@@ -5,7 +5,7 @@ var redScore: int = 0 # 红方得分
 var blackScore: int = 0 # 黑方得分
 var turn_count: int # 回合数
 var current_turn: BoardCommon.TURN # 当前回合
-
+var chatAiResource:Resource = preload("res://Bot/Script/ChatAI.gd") ## ai模块资源
 func _ready() -> void:
 	GlobalSignals.label_update_change_score_signal.emit(BoardCommon.TURN.RED, redScore)
 	GlobalSignals.label_update_change_score_signal.emit(BoardCommon.TURN.BLACK, blackScore)

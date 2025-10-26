@@ -35,7 +35,8 @@ func _on_calculateRate(side: BoardCommon.TURN) -> void:
 
 
 ## 移动得分
-func move_score(side: BoardCommon.TURN, type: BoardCommon.TYPE, start_pos: Vector2i, end_pos: Vector2i) -> void:
+func move_score(side: BoardCommon.TURN, type: BoardCommon.TYPE, start_pos: Vector2i, end_pos: Vector2i) -> int:
+	var score: int = 0 # 计算得分
 	var start_pos_x: int = int(start_pos.x)
 	var start_pos_y: int = int(start_pos.y)
 	var end_pos_x: int = int(end_pos.x)
@@ -45,10 +46,10 @@ func move_score(side: BoardCommon.TURN, type: BoardCommon.TYPE, start_pos: Vecto
 	
 	match side:
 		BoardCommon.TURN.RED:
-			redScore += postPosScore - prePosScore # 如果是红方移动，计算位置提升得分
+			score += postPosScore - prePosScore # 如果是红方移动，计算位置提升得分
 		BoardCommon.TURN.BLACK:
-			blackScore += postPosScore - prePosScore # 如果是蓝方移动，计算位置提升得分
-	_on_calculateRate(side)
+			score += postPosScore - prePosScore # 如果是蓝方移动，计算位置提升得分
+	return score
 ## 棋子死亡得分
 func _on_calculate_piece_died(side: BoardCommon.TURN, type: BoardCommon.TYPE) -> void:
 	match side:
@@ -58,3 +59,11 @@ func _on_calculate_piece_died(side: BoardCommon.TURN, type: BoardCommon.TYPE) ->
 		BoardCommon.TURN.BLACK:
 			redScore+=pieceEvaluateTables.data[BoardCommon.TYPE_NAMES[type]]
 			_on_calculateRate(BoardCommon.TURN.RED)
+
+## 处理移动得分
+func handle_move_score(side: BoardCommon.TURN, type: BoardCommon.TYPE, start_pos: Vector2i, end_pos: Vector2i) -> void:
+	var score:int = move_score(side, type, start_pos, end_pos)
+	match side:
+		BoardCommon.TURN.RED: redScore += score # 如果是红方移动，计算位置提升得分
+		BoardCommon.TURN.BLACK: blackScore += score # 如果是蓝方移动，计算位置提升得分
+	_on_calculateRate(side)

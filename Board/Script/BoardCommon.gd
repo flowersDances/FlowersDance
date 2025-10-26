@@ -36,13 +36,13 @@ const TYPE_NAMES = {
 
 ## 棋子价值
 const PIECE_VALUES = {
-	TYPE.GENERAL: 1000,
-	TYPE.ADVISOR: 20,
-	TYPE.ELEPHANT: 20,
-	TYPE.HORSE: 40,
-	TYPE.CHARIOT: 90,
-	TYPE.CANNON: 45,
-	TYPE.SOLDIER: 10
+	TYPE.GENERAL: 9999,
+	TYPE.ADVISOR: 120,
+	TYPE.ELEPHANT: 120,
+	TYPE.HORSE: 250,
+	TYPE.CHARIOT: 500,
+	TYPE.CANNON: 250,
+	TYPE.SOLDIER: 50 #过河之后价值加20
 }
 
 func _ready() -> void:
@@ -64,3 +64,14 @@ func pos_to_grid_pos(pos: Vector2) -> Vector2i:
 	var y = int(pos.y) / unit_size.y
 	if y > 4: y -= 1
 	return Vector2i(x, y)
+
+## 全局棋盘网格坐标
+func board_grid_pos() -> Array[Vector2i]:
+	var positions: Array[Vector2i] = []
+	for y in map_size.y:
+		for x in map_size.x:
+			if y >= 5:
+				positions.append(Vector2i(x, y - 1))
+			else:
+				positions.append(Vector2i(x, y))
+	return positions

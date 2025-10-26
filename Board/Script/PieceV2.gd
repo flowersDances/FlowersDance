@@ -4,8 +4,7 @@ class_name PieceV2
 # 棋子属性
 var type: BoardCommon.TYPE
 var side: BoardCommon.TURN
-
-
+var price: int
 @onready var label: Label = $Label
 @onready var select_highlight = $SelectHighlight
 @onready var collision_shape = $CollisionShape2D
@@ -15,6 +14,7 @@ signal click_piece_signal
 func _ready() -> void:
 	position.x += BoardCommon.offset.x
 	position.y += BoardCommon.offset.y
+	price = BoardCommon.PIECE_VALUES[type] # 初始化棋子价值
 	_update_piece_hightlinght(true)
 
 ## 更新棋子高亮状态 参数： 是否是默认 默认参数：false

@@ -9,7 +9,8 @@ signal update_piece_signal(piece:PieceV2,active:bool)
 func _ready() -> void:
 	init_position()
 	update_piece_signal.connect(_on_update_piece_hightlight)
-	
+	GlobalSignals.all_pieces_request_signal.connect(_on_all_pieces_request)
+
 func init_position() -> void:
 	# 棋子默认位置
 	var pip=[
@@ -87,3 +88,7 @@ func all_pieces()->Array[PieceV2]:
 		if item is PieceV2:
 			result.append(item)
 	return result
+
+## 响应获取所有棋子信号
+func _on_all_pieces_request() -> void:
+	GlobalSignals.all_pieces_response_signal.emit(all_pieces())

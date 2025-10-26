@@ -50,8 +50,8 @@ func move_target(pos:Vector2) -> void:
 
 		var isValidator:bool = validator.validate_piece(selected_piece,from_pos,tar_pos)
 		if isValidator:
-			# 计算移动得分
-			gameEvaluation.move_score(selected_piece.side,selected_piece.type,from_pos,tar_pos)
+			# 处理移动得分逻辑
+			gameEvaluation.handle_move_score(selected_piece.side,selected_piece.type,from_pos,tar_pos)
 			selected_piece.position = pos
 			# 检查将军状态
 			isInCheck.set_validator(validator) # 移动校验
