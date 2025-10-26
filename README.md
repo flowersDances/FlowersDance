@@ -3,7 +3,7 @@
 
 ![](./ReadmeAssets/image-20251026034033108.png)
 
-![](./ReadmeAssets/屏幕截图 2025-10-26 034513.png)
+![](./ReadmeAssets/2025-10-26 034513.png)
 
 ## 2. 棋盘与棋子
 ### 2.1 棋盘布局
