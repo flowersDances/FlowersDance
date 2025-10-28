@@ -1,5 +1,4 @@
 extends Node
-class_name ChatAI ## 棋子AI模块
 var side:BoardCommon.TURN=BoardCommon.TURN.BLACK ## ai方 默认黑方
 var pieces:Array[PieceV2] = [] ## 当前棋盘所有棋子
 var validatorResource:Resource = preload("res://Board/Script/validate_controller.gd") ## 移动校验资源
@@ -10,6 +9,7 @@ var gameEvaluation:GameEvaluation ## 游戏局势评估
 func _ready() -> void:
 	GlobalSignals.all_pieces_response_signal.connect(_on_all_pieces_request_signal)
 	validator=validatorResource.new()
+	gameEvaluation=gameEvaluationResource.new()
 	print("ChatAI 初始化完成")
 
 ## 获取当前方 所有棋子可以移动的位置 获取每个棋子移动的最大分数

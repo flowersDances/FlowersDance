@@ -81,6 +81,8 @@ func find_piece(pos:Vector2) -> PieceV2:
 				return item
 	return null
 
+
+var cur_pieces:Array[PieceV2]=[]
 ## 获取所有棋子信息
 func all_pieces()->Array[PieceV2]:
 	var result:Array[PieceV2]=[]
@@ -88,8 +90,9 @@ func all_pieces()->Array[PieceV2]:
 	for item in items:
 		if item is PieceV2:
 			result.append(item)
-	return result
+	cur_pieces=result
+	return cur_pieces
 
 ## 响应获取所有棋子信号
 func _on_all_pieces_request() -> void:
-	GlobalSignals.all_pieces_response_signal.emit(all_pieces())
+	GlobalSignals.all_pieces_response_signal.emit(cur_pieces)

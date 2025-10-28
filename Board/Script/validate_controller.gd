@@ -5,6 +5,14 @@ var pieces:Array[PieceV2]=[]
 
 @onready var piecesNodes:Pieces = get_node("/root/Board_v2/Pieces")
 
+
+func _ready() -> void:
+	GlobalSignals.all_pieces_response_signal.connect(_on_all_pieces_response)
+
+
+func _on_all_pieces_response(all_pieces:Array[PieceV2]) -> void:
+	pieces=all_pieces
+
 ## 处理棋子逻辑
 func validate_piece(piece:PieceV2,from_pos:Vector2i,tar_pos:Vector2i)->bool:
 	var status:bool = false
@@ -14,16 +22,16 @@ func validate_piece(piece:PieceV2,from_pos:Vector2i,tar_pos:Vector2i)->bool:
 		BoardCommon.TYPE.ADVISOR: # 士
 			status=advisorControl(piece,from_pos,tar_pos)
 		BoardCommon.TYPE.CHARIOT: # 车
-			pieces=piecesNodes.all_pieces()
+			GlobalSignals.all_pieces_request_signal.emit()
 			status=chariotControl(piece,from_pos,tar_pos,pieces)
 		BoardCommon.TYPE.CANNON: # 炮
-			pieces=piecesNodes.all_pieces()
+			GlobalSignals.all_pieces_request_signal.emit()
 			status=cannonControl(piece,from_pos,tar_pos,pieces)
 		BoardCommon.TYPE.ELEPHANT: # 象
-			pieces=piecesNodes.all_pieces()
+			GlobalSignals.all_pieces_request_signal.emit()
 			status=elephantControl(piece,from_pos,tar_pos,pieces)
 		BoardCommon.TYPE.HORSE: # 马
-			pieces=piecesNodes.all_pieces()
+			GlobalSignals.all_pieces_request_signal.emit()
 			status=horseControl(piece,from_pos,tar_pos,pieces)
 		BoardCommon.TYPE.SOLDIER: # 兵
 			status=soldierControl(piece,from_pos,tar_pos)

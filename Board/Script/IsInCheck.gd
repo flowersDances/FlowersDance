@@ -11,11 +11,12 @@ func set_validator(validator:ValidatorController) -> void:
 func check_any_check(side:BoardCommon.TURN, pieces:Pieces) -> bool:
     var enemy_side = BoardCommon.TURN.BLACK if side == BoardCommon.TURN.RED else BoardCommon.TURN.RED
     
+    var allPieces:Array[PieceV2] = pieces.all_pieces()
     # 检查双方将/帅位置
     var my_general_pos:Vector2i
     var enemy_general_pos:Vector2i
     
-    for piece in pieces.all_pieces():
+    for piece in allPieces:
         if piece.type == BoardCommon.TYPE.GENERAL:
             if piece.side == side:
                 my_general_pos = BoardCommon.pos_to_grid_pos(piece.position)
@@ -23,7 +24,7 @@ func check_any_check(side:BoardCommon.TURN, pieces:Pieces) -> bool:
                 enemy_general_pos = BoardCommon.pos_to_grid_pos(piece.position)
     
     # 检查本方是否将军对方
-    for piece in pieces.all_pieces():
+    for piece in allPieces:
         if piece.side == side:
             var piece_pos:Vector2i = BoardCommon.pos_to_grid_pos(piece.position)
             if validate.validate_piece(piece, piece_pos, enemy_general_pos):
