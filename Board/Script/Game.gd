@@ -6,6 +6,7 @@ var blackScore: int = 0 # 黑方得分
 var turn_count: int # 回合数
 var current_turn: BoardCommon.TURN # 当前回合
 var chatAiResource:Resource = preload("res://Bot/Script/ChatAI.gd") ## ai模块资源
+var chatAI:ChatAI
 func _ready() -> void:
 	GlobalSignals.label_update_change_score_signal.emit(BoardCommon.TURN.RED, redScore)
 	GlobalSignals.label_update_change_score_signal.emit(BoardCommon.TURN.BLACK, blackScore)
@@ -13,6 +14,7 @@ func _ready() -> void:
 	#接收场景数据
 	var game_data = Global.scene_data_manager.get_scene_data("chess_game")
 	print(game_data)
+	chatAI = chatAiResource.new()
 #父级处理输入
 func _input(event):
 	if event is InputEventMouseButton and event.pressed:

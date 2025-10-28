@@ -81,6 +81,7 @@ func find_piece(pos:Vector2) -> PieceV2:
 				return item
 	return null
 
+## 获取所有棋子信息
 func all_pieces()->Array[PieceV2]:
 	var result:Array[PieceV2]=[]
 	var items:Array[Node] = get_children()

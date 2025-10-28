@@ -11,7 +11,6 @@ func _ready() -> void:
 	GlobalSignals.all_pieces_response_signal.connect(_on_all_pieces_request_signal)
 	validator=validatorResource.new()
 	print("ChatAI 初始化完成")
-	print(get_all_piece_moves())
 
 ## 获取当前方 所有棋子可以移动的位置 获取每个棋子移动的最大分数
 func get_all_piece_moves() -> Array[Dictionary]:
