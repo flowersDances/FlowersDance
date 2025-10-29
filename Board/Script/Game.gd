@@ -37,6 +37,5 @@ func check_all_areas_at_position(pos: Vector2):
 				area.on_click()
 
 func change_turn() -> void:
-	print(ChatAi.get_all_piece_moves())
 	if current_turn == BoardCommon.TURN.RED: current_turn = BoardCommon.TURN.BLACK
 	else: current_turn = BoardCommon.TURN.RED

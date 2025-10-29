@@ -18,7 +18,7 @@ func get_all_piece_moves() -> Array[Dictionary]:
 
 	var pieceMoves:Array[Dictionary] = []
 	for piece in pieces:
-		if side==piece.side:
+		if piece && side==piece.side:
 			for pos in BoardCommon.board_grid_pos():
 				# 排除本方棋子的自身位置
 				var grid_pos:Vector2i=BoardCommon.pos_to_grid_pos(piece.position)
@@ -41,3 +41,24 @@ func get_all_piece_moves() -> Array[Dictionary]:
 ## 响应获取所有棋子信号
 func _on_all_pieces_request_signal(all_pieces:Array[PieceV2]) -> void:
 	pieces=all_pieces
+
+## ai移动
+func _ai_move() -> Dictionary:
+	## 获取最大的分数移动
+	var moves:Array[Dictionary] = get_all_piece_moves()
+	moves.sort_custom(func(a, b): return a['score'] > b['score'])
+	var useMove:Dictionary
+	for move in moves:
+		if move['piece']:
+			useMove=move
+			break
+	# 执行分数最高的移动
+	var piece:PieceV2 =  useMove['piece'] # 棋子
+	var from_pos:Vector2i =useMove['from_pos'] # 起始位置
+	var to_pos:Vector2i = useMove['to_pos'] # 目标位置
+
+	return {
+		piece = piece,
+		from_pos = from_pos,
+		to_pos = to_pos
+	}

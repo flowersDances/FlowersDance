@@ -75,3 +75,11 @@ func board_grid_pos() -> Array[Vector2i]:
 			else:
 				positions.append(Vector2i(x, y))
 	return positions
+
+## 全局网格坐标转位置
+func grid_pos_to_pos(grid_pos: Vector2i) -> Vector2:
+	var x = grid_pos.x * unit_size.x + offset.x
+	var y = grid_pos.y * unit_size.y + offset.y
+	if grid_pos.y >= 5:
+		y += unit_size.y
+	return Vector2(x, y)

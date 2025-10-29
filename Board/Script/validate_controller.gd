@@ -119,7 +119,7 @@ func countPiecesBetween(from_pos: Vector2i, target_pos: Vector2i, pieces: Array[
 func getPieceAtPosition(pos: Vector2i, pieces: Array[PieceV2]) -> PieceV2:
 	# 查找在指定位置的棋子
 	for p in pieces:
-		if BoardCommon.pos_to_grid_pos(p.position) == pos:
+		if p && BoardCommon.pos_to_grid_pos(p.position) == pos:
 			return p
 	return null
 
@@ -272,7 +272,7 @@ func isHorseBlocked(from_pos: Vector2i, target_pos: Vector2i, pieces: Array[Piec
 func isPositionOccupied(pos: Vector2i, pieces: Array[PieceV2]) -> bool:
 	# 遍历所有棋子，检查是否有棋子在这个位置
 	for p in pieces:
-		if BoardCommon.pos_to_grid_pos(p.position) == pos:
+		if p && BoardCommon.pos_to_grid_pos(p.position) == pos:
 			return true
 	return false
 
