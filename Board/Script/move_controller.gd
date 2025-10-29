@@ -85,7 +85,8 @@ func handle_ai_move() -> void:
 	var find_piece_pos=BoardCommon.grid_pos_to_pos(tar_grid_pos)
 	var findPiece:PieceV2 = pieces.find_piece(find_piece_pos)
 
-	
+	##todo 需要验证棋子移动合法性
+
 	selected_piece.position = find_piece_pos
 	print("AI选择移动棋子：",piece.type,"从位置",from_grid_pos,"到位置",tar_grid_pos)
 	# 处理移动得分逻辑
