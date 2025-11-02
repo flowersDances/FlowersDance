@@ -17,10 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-BoardCommon="*res://Board/Script/BoardCommon.gd"
-Global="*res://Autoload/Global.gd"
-GlobalSignals="*res://Utils/GlobalSignals.gd"
-ChatAi="*res://Bot/Script/ChatAI.gd"
+GlobalSignals="*res://Autoload/GlobalSignals.gd"
+GlobalCommon="*res://Autoload/GlobalCommon.gd"
 
 [editor_plugins]
 
