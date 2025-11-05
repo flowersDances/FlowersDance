@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://dr6xadiox1m73"]
+
+[ext_resource type="Script" uid="uid://c2t420dmriq42" path="res://Board/script/piece.gd" id="1_ryiaa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ryiaa"]
+radius = 49.25444
+
+[node name="Piece" type="Node2D"]
+script = ExtResource("1_ryiaa")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_ryiaa")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 45
+text = "车"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
