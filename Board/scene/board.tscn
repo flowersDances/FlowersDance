@@ -1,10 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://fmixfrj7nxqm"]
+[gd_scene load_steps=2 format=3 uid="uid://fmixfrj7nxqm"]
 
-[ext_resource type="Script" uid="uid://d0fo31dsnfecq" path="res://Board/script/dd.gd" id="1_47lst"]
-[ext_resource type="Script" uid="uid://cyv0v63t68k43" path="res://Board/script/grid.gd" id="1_hikha"]
+[ext_resource type="Script" uid="uid://d0fo31dsnfecq" path="res://Board/script/board.gd" id="1_47lst"]
 
 [node name="Board" type="Node2D"]
 script = ExtResource("1_47lst")
-
-[node name="Grid" type="Node2D" parent="."]
-script = ExtResource("1_hikha")
