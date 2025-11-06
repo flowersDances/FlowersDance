@@ -1,6 +1,6 @@
 extends Node2D
 
-class_name piece
+class_name Piece
 
 var piece_type:PieceEnum.Type ## 棋子类型
 var side:PieceEnum.Side ## 棋子阵营
@@ -8,6 +8,11 @@ var board_position:Vector2i ## 棋盘位置
 var is_selected:bool = false ## 是否被选中
 var is_dead:bool = false ## 是否被吃掉
 
-
+## 初始化加载
 func _ready():
     pass
+
+## 移动到新的棋盘位置
+func move_to(new_board_position:Vector2i):
+    board_position = new_board_position
+    position = GlobalCommon.get_world_position(board_position)
