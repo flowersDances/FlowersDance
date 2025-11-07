@@ -1,5 +1,4 @@
 extends Node2D
-
 class_name Piece
 
 var piece_type:PieceEnum.Type ## 棋子类型
