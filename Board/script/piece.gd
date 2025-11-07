@@ -9,9 +9,9 @@ var is_dead:bool = false ## 是否被吃掉
 
 ## 初始化加载
 func _ready():
-    pass
+	pass
 
 ## 移动到新的棋盘位置
 func move_to(new_board_position:Vector2i):
-    board_position = new_board_position
-    position = GlobalCommon.get_world_position(board_position)
+	board_position = new_board_position
+	position = GlobalCommon.get_world_position(board_position)
