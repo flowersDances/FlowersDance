@@ -6,3 +6,5 @@ const BOARD_MANAGER = preload("res://Board/scene/board_manager.tscn") ## 棋盘�
 func _ready() -> void:
 	add_child(BOARD.instantiate())
 	add_child(BOARD_MANAGER.instantiate())
+	var pickfish = PikaFishClient.new("E:/MyProject/Godot/demo/chineseChess/pikafishEngine/pikafish/pikafish-avx2.exe")
+	pickfish.start_engine()
