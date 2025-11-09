@@ -2,9 +2,11 @@ extends Node2D
 class_name AdaptiveChessBoard ## 棋盘绘制
 
 # 棋盘参数
-var board_cols:int  #列
-var board_rows: int #行
-var cell_size: float = 0
+var board_cols:int
+var board_rows:int
+var cell_size:float
+var board_width: float  # 棋盘宽度
+var board_height: float  # 棋盘长度
 var board_padding: float = 20  # 边距
 var board_background_color:Color # 棋盘背景颜色
 var origin:Vector2
@@ -12,12 +14,15 @@ var origin:Vector2
 func _ready():
 	board_cols = GlobalCommon.board_cols
 	board_rows = GlobalCommon.board_rows 
+	cell_size = GlobalCommon.cell_size
+	
 	board_background_color = GlobalCommon.board_background_color
-	origin = GlobalCommon.get_board_origin()
+	
 	# 监听窗口大小变化
 	get_tree().root.size_changed.connect(_on_window_size_changed)
 	calculate_cell_size()
 	queue_redraw()
+	GlobalSignals.boardSignal.board_origin_signal.emit(origin)
 
 func _on_window_size_changed():
 	calculate_cell_size()
@@ -39,6 +44,15 @@ func calculate_cell_size():
 	
 	# 确保单元格大小是整数，避免模糊
 	cell_size = floor(cell_size)
+	
+	# 更新棋盘尺寸
+	board_width = cell_size * board_cols
+	board_height = cell_size * board_rows
+	
+	# 更新原点位置
+	origin = get_board_origin()
+	
+	GlobalSignals.boardSignal.board_cell_changed_signal.emit(cell_size)
 
 func _draw():
 	draw_board_background()
@@ -49,7 +63,7 @@ func _draw():
 func draw_board_background():
 	var board_rect = Rect2(
 		origin,
-		Vector2(board_cols * cell_size, board_rows * cell_size)
+		Vector2(board_width, board_height)
 	)
 	# 绘制背景
 	draw_rect(board_rect, board_background_color, true)
@@ -61,24 +75,32 @@ func draw_grid_lines():
 	var line_width = max(1.0, cell_size * 0.03)  # 线宽随棋盘缩放
 	
 	# 绘制横线
-	for row in range(board_rows):
+	for row in range(board_rows + 1):
 		var y = origin.y + row * cell_size
 		var start_x = origin.x
-		var end_x = origin.x + board_cols * cell_size
+		var end_x = origin.x + board_width
 		draw_line(Vector2(start_x, y), Vector2(end_x, y), line_color, line_width)
 	
 	# 绘制竖线
-	for col in range(board_cols):
+	for col in range(board_cols + 1):
 		var x = origin.x + col * cell_size
-		# 上半部分（将方）
-		var upper_start_y = origin.y
-		var upper_end_y = origin.y + 4 * cell_size
-		draw_line(Vector2(x, upper_start_y), Vector2(x, upper_end_y), line_color, line_width)
 		
-		# 下半部分（帅方）
-		var lower_start_y = origin.y + 5 * cell_size
-		var lower_end_y = origin.y + board_rows * cell_size
-		draw_line(Vector2(x, lower_start_y), Vector2(x, lower_end_y), line_color, line_width)
+		# 完整竖线（除了河界部分）
+		if col == 0 || col == board_cols:
+			# 边框竖线画完整
+			var start_y = origin.y
+			var end_y = origin.y + board_height
+			draw_line(Vector2(x, start_y), Vector2(x, end_y), line_color, line_width)
+		else:
+			# 上半部分（将方）
+			var upper_start_y = origin.y
+			var upper_end_y = origin.y + 4 * cell_size
+			draw_line(Vector2(x, upper_start_y), Vector2(x, upper_end_y), line_color, line_width)
+			
+			# 下半部分（帅方）
+			var lower_start_y = origin.y + 5 * cell_size
+			var lower_end_y = origin.y + board_height
+			draw_line(Vector2(x, lower_start_y), Vector2(x, lower_end_y), line_color, line_width)
 
 func draw_palaces():
 	var point_radius = max(3, cell_size * 0.05)
@@ -133,12 +155,32 @@ func draw_river_text():
 	var font = ThemeDB.fallback_font
 	var font_size = max(12, cell_size * 0.4)  # 字体大小随棋盘缩放
 	
-	var river_text = "楚河        汉界"
+	var river_text = "楚河                               汉界"
 	var text_size = font.get_string_size(river_text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 	
 	var text_position = Vector2(
-		origin.x + (board_cols * cell_size - text_size.x) / 2,
-		origin.y + 4.5 * cell_size
+		origin.x + (board_width - text_size.x) / 2,
+		origin.y + 4.8 * cell_size - font_size / 2
 	)
 	
 	draw_string(font, text_position, river_text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.RED)
+
+func get_board_origin() -> Vector2:
+	var window_size = get_viewport().get_visible_rect().size
+	# 居中显示
+	return Vector2(
+		(window_size.x - board_width) / 2,
+		(window_size.y - board_height) / 2
+	)
+
+## 棋盘坐标转为世界坐标
+func get_world_position(board_pos: Vector2i) -> Vector2:
+	return origin + Vector2(board_pos.x * cell_size, board_pos.y * cell_size)
+
+## 世界坐标转为棋盘坐标
+func get_board_position(world_pos: Vector2) -> Vector2i:
+	var local_pos = world_pos - origin
+	return Vector2i(
+		clamp(floor(local_pos.x / cell_size), 0, board_cols - 1),
+		clamp(floor(local_pos.y / cell_size), 0, board_rows - 1)
+	)

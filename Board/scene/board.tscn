@@ -1,14 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://fmixfrj7nxqm"]
+[gd_scene load_steps=3 format=3 uid="uid://fmixfrj7nxqm"]
 
 [ext_resource type="Script" uid="uid://d0fo31dsnfecq" path="res://Board/script/board.gd" id="1_47lst"]
-[ext_resource type="PackedScene" uid="uid://dr6xadiox1m73" path="res://Board/scene/piece.tscn" id="2_47lst"]
 [ext_resource type="Script" uid="uid://bbq0ayxpl5p72" path="res://Board/script/pieces.gd" id="3_ptgu3"]
 
 [node name="Board" type="Node2D"]
 script = ExtResource("1_47lst")
-
-[node name="Piece" parent="." instance=ExtResource("2_47lst")]
-position = Vector2(272, 160)
 
 [node name="Pieces" type="Node2D" parent="."]
 script = ExtResource("3_ptgu3")

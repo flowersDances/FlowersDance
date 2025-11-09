@@ -36,6 +36,9 @@ func _add_pieces_child() -> Array[Piece]:
             piece.position=GlobalCommon.get_world_position(pos) # 设定位置
             piece.side=PieceEnum.Side.values()[PieceEnum.sideIndex(sideStr)] # 阵容
             piece.piece_type=PieceEnum.Type.values()[PieceEnum.typeIndex(typeStr)] # 类型
+
+            # 添加偏移量
+            piece.position = piece.position
             pieces.append(piece)
     
     return pieces
