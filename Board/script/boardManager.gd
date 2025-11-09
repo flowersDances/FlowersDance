@@ -33,6 +33,7 @@ func _add_pieces_child() -> Array[Piece]:
             var pos:Vector2i=Vector2i(x,y) # 棋子位置
 
             var piece:Piece=piece_scene.instantiate() # 实例化棋子
+            piece.board_position=pos # 设定棋子位置
             piece.position=GlobalCommon.get_world_position(pos) # 设定位置
             piece.side=PieceEnum.Side.values()[PieceEnum.sideIndex(sideStr)] # 阵容
             piece.piece_type=PieceEnum.Type.values()[PieceEnum.typeIndex(typeStr)] # 类型

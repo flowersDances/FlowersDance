@@ -4,36 +4,48 @@ class_name AdaptiveChessBoard ## 棋盘绘制
 # 棋盘参数
 var board_cols:int
 var board_rows:int
-var cell_size:float
+var default_cell_size:float = 0 # 网格带下
+var cell_size:float # 当前网格
 var board_width: float  # 棋盘宽度
 var board_height: float  # 棋盘长度
-var board_padding: float = 20  # 边距
+var board_padding: float = 30  # 边距
 var board_background_color:Color # 棋盘背景颜色
 var origin:Vector2
-
+var board_scale:float = 1
 func _ready():
 	board_cols = GlobalCommon.board_cols
 	board_rows = GlobalCommon.board_rows 
-	cell_size = GlobalCommon.cell_size
-	
 	board_background_color = GlobalCommon.board_background_color
 	
 	# 监听窗口大小变化
 	get_tree().root.size_changed.connect(_on_window_size_changed)
 	calculate_cell_size()
 	queue_redraw()
-	GlobalSignals.boardSignal.board_origin_signal.emit(origin)
 
 func _on_window_size_changed():
-	calculate_cell_size()
+	calculate_board_scale() # 计算缩放倍率
+	calculate_cell_size() # 第一次计算 获取缩放倍率
 	queue_redraw()
+
+
+
+func calculate_board_scale() -> void:
+	var window_size = get_viewport().get_visible_rect().size
+	# 根据宽高比计算合适的单元格大小
+	var width_based_cell = window_size.x / board_cols
+	var height_based_cell =  window_size.y / board_rows
+	cell_size = min(width_based_cell, height_based_cell)
+	cell_size = floor(cell_size)
+	if default_cell_size == 0: default_cell_size=cell_size
+	board_scale = cell_size/default_cell_size
+	GlobalSignals.boardSignal.board_scale_changed.emit(board_scale)
 
 func calculate_cell_size():
 	var window_size = get_viewport().get_visible_rect().size
 	
 	# 计算可用的棋盘区域（减去边距）
-	var available_width = window_size.x - (2 * board_padding)
-	var available_height = window_size.y - (2 * board_padding)
+	var available_width = window_size.x - (2 * board_padding * board_scale)
+	var available_height = window_size.y - (2 * board_padding * board_scale)
 	
 	# 根据宽高比计算合适的单元格大小
 	var width_based_cell = available_width / board_cols
@@ -44,6 +56,7 @@ func calculate_cell_size():
 	
 	# 确保单元格大小是整数，避免模糊
 	cell_size = floor(cell_size)
+	if default_cell_size == 0: default_cell_size=cell_size
 	
 	# 更新棋盘尺寸
 	board_width = cell_size * board_cols
@@ -51,7 +64,7 @@ func calculate_cell_size():
 	
 	# 更新原点位置
 	origin = get_board_origin()
-	
+	GlobalSignals.boardSignal.board_origin_signal.emit(origin)
 	GlobalSignals.boardSignal.board_cell_changed_signal.emit(cell_size)
 
 func _draw():
@@ -171,16 +184,4 @@ func get_board_origin() -> Vector2:
 	return Vector2(
 		(window_size.x - board_width) / 2,
 		(window_size.y - board_height) / 2
-	)
-
-## 棋盘坐标转为世界坐标
-func get_world_position(board_pos: Vector2i) -> Vector2:
-	return origin + Vector2(board_pos.x * cell_size, board_pos.y * cell_size)
-
-## 世界坐标转为棋盘坐标
-func get_board_position(world_pos: Vector2) -> Vector2i:
-	var local_pos = world_pos - origin
-	return Vector2i(
-		clamp(floor(local_pos.x / cell_size), 0, board_cols - 1),
-		clamp(floor(local_pos.y / cell_size), 0, board_rows - 1)
 	)
