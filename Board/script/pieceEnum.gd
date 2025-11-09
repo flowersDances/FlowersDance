@@ -28,24 +28,15 @@ enum Side {
 }
 
 
-static func piecePrice(piece: Piece) -> int:
+static func piecePrice(type:Type) -> int:
 	var score: int = 0
-	if (piece.type == Type.RED_GENERAL): score += 10000
-	if (piece.type == Type.RED_ADVISOR): score += 2
-	if (piece.type == Type.RED_ELEPHANT): score += 2
-	if (piece.type == Type.RED_HORSE): score += 4
-	if (piece.type == Type.RED_CHARIOT): score += 9
-	if (piece.type == Type.RED_CANNON): score += 4
-	if (piece.type == Type.RED_SOLDIER): score += 1
-
-	if (piece.type == Type.BLACK_GENERAL): score -= 10000
-	if (piece.type == Type.BLACK_ADVISOR): score -= 2
-	if (piece.type == Type.BLACK_ELEPHANT): score -= 2
-	if (piece.type == Type.BLACK_HORSE): score -= 4
-	if (piece.type == Type.BLACK_CHARIOT): score -= 9
-	if (piece.type == Type.BLACK_SOLDIER): score -= 4
-	if (piece.type == Type.BLACK_SOLDIER): score -= 1
-		
+	if (type == Type.RED_GENERAL or type == Type.BLACK_GENERAL): score = 10000
+	if (type == Type.RED_ADVISOR or type == Type.BLACK_ADVISOR): score = 2
+	if (type == Type.RED_ELEPHANT or type == Type.BLACK_ELEPHANT): score = 2
+	if (type == Type.RED_HORSE or type == Type.BLACK_HORSE): score = 4
+	if (type == Type.RED_CHARIOT or type == Type.BLACK_CHARIOT): score = 9
+	if (type == Type.RED_CANNON or type == Type.BLACK_SOLDIER): score = 4
+	if (type == Type.RED_SOLDIER or type == Type.BLACK_SOLDIER): score = 1
 	return score
 	
 ## 获取棋子阵容索引

@@ -8,9 +8,11 @@ var board_position:Vector2i ## 棋盘位置
 var is_selected:bool = false ## 是否被选中
 var is_dead:bool = false ## 是否被吃掉
 var tag:String ## 名称标签
+var piecePrice:int  ## 棋子价值
 
 func _ready() -> void:
 	texture_button.set_texture_normal(PieceEnum.pieceImg(piece_type))
+	piecePrice=PieceEnum.piecePrice(piece_type)
 
 ## 移动到新的棋盘位置
 func move_to(new_board_position:Vector2i):
