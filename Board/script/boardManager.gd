@@ -21,7 +21,7 @@ func init_chess_board() -> void:
 	GlobalSignals.boardManagerSignal.inited_pieces_signal.emit(pieces)
 	print('棋盘数据加载完成')
 
-# 添加棋子
+# 添加棋子 初始化棋子属性
 func _add_pieces_child() -> Array[Piece]:
 	var pieces:Array[Piece] = []
 	var sideArr:Array[String] =['red','black']

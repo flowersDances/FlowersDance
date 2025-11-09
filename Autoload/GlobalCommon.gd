@@ -27,7 +27,6 @@ func get_world_position(board_pos: Vector2i) -> Vector2:
 	return board_origin + Vector2(board_pos.x * cell_size, board_pos.y * cell_size)
 
 func _on_scale(scaleValue:float) -> void:
-	print('当前倍率：',scaleValue)
 	board_scale = scaleValue
 	# 更新棋子位置
 	GlobalSignals.boardManagerSignal.piece_position_update_signal.emit()

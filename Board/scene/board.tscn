@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bbq0ayxpl5p72" path="res://Board/script/pieces.gd" id="3_ptgu3"]
 
 [node name="Board" type="Node2D"]
+process_mode = 3
 script = ExtResource("1_47lst")
 
 [node name="Pieces" type="Node2D" parent="."]

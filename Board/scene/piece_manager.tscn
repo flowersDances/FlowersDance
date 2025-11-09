@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://djn2dkmynru32"]
+
+[ext_resource type="Script" uid="uid://cpaiwh24u5vyj" path="res://Board/script/pieceManager.gd" id="1_tiq04"]
+
+[node name="PieceManager" type="Node2D"]
+script = ExtResource("1_tiq04")

@@ -1,230 +1,230 @@
 {
-    "red": [
-        {
-            "type": "RED_CHARIOT",
-            "position": [
-                0,
-                9
-            ]
-        },
-        {
-            "type": "RED_HORSE",
-            "position": [
-                1,
-                9
-            ]
-        },
-        {
-            "type": "RED_ELEPHANT",
-            "position": [
-                2,
-                9
-            ]
-        },
-        {
-            "type": "RED_ADVISOR",
-            "position": [
-                3,
-                9
-            ]
-        },
-        {
-            "type": "RED_GENERAL",
-            "position": [
-                4,
-                9
-            ]
-        },
-        {
-            "type": "RED_ADVISOR",
-            "position": [
-                5,
-                9
-            ]
-        },
-        {
-            "type": "RED_ELEPHANT",
-            "position": [
-                6,
-                9
-            ]
-        },
-        {
-            "type": "RED_HORSE",
-            "position": [
-                7,
-                9
-            ]
-        },
-        {
-            "type": "RED_CHARIOT",
-            "position": [
-                8,
-                9
-            ]
-        },
-        {
-            "type": "RED_CANNON",
-            "position": [
-                1,
-                7
-            ]
-        },
-        {
-            "type": "RED_CANNON",
-            "position": [
-                7,
-                7
-            ]
-        },
-        {
-            "type": "RED_SOLDIER",
-            "position": [
-                0,
-                6
-            ]
-        },
-        {
-            "type": "RED_SOLDIER",
-            "position": [
-                2,
-                6
-            ]
-        },
-        {
-            "type": "RED_SOLDIER",
-            "position": [
-                4,
-                6
-            ]
-        },
-        {
-            "type": "RED_SOLDIER",
-            "position": [
-                6,
-                6
-            ]
-        },
-        {
-            "type": "RED_SOLDIER",
-            "position": [
-                8,
-                6
-            ]
-        }
-    ],
-    "black": [
-        {
-            "type": "BLACK_CHARIOT",
-            "position": [
-                0,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_HORSE",
-            "position": [
-                1,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_ELEPHANT",
-            "position": [
-                2,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_ADVISOR",
-            "position": [
-                3,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_GENERAL",
-            "position": [
-                4,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_ADVISOR",
-            "position": [
-                5,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_ELEPHANT",
-            "position": [
-                6,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_HORSE",
-            "position": [
-                7,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_CHARIOT",
-            "position": [
-                8,
-                0
-            ]
-        },
-        {
-            "type": "BLACK_CANNON",
-            "position": [
-                1,
-                2
-            ]
-        },
-        {
-            "type": "BLACK_CANNON",
-            "position": [
-                7,
-                2
-            ]
-        },
-        {
-            "type": "BLACK_SOLDIER",
-            "position": [
-                0,
-                3
-            ]
-        },
-        {
-            "type": "BLACK_SOLDIER",
-            "position": [
-                2,
-                3
-            ]
-        },
-        {
-            "type": "BLACK_SOLDIER",
-            "position": [
-                4,
-                3
-            ]
-        },
-        {
-            "type": "BLACK_SOLDIER",
-            "position": [
-                6,
-                3
-            ]
-        },
-        {
-            "type": "BLACK_SOLDIER",
-            "position": [
-                8,
-                3
-            ]
-        }
-    ]
+	"red": [
+		{
+			"type": "RED_CHARIOT",
+			"position": [
+				0.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_HORSE",
+			"position": [
+				1.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_ELEPHANT",
+			"position": [
+				2.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_ADVISOR",
+			"position": [
+				3.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_GENERAL",
+			"position": [
+				4.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_ADVISOR",
+			"position": [
+				5.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_ELEPHANT",
+			"position": [
+				6.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_HORSE",
+			"position": [
+				7.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_CHARIOT",
+			"position": [
+				8.0,
+				9.0
+			]
+		},
+		{
+			"type": "RED_CANNON",
+			"position": [
+				1.0,
+				7.0
+			]
+		},
+		{
+			"type": "RED_CANNON",
+			"position": [
+				7.0,
+				7.0
+			]
+		},
+		{
+			"type": "RED_SOLDIER",
+			"position": [
+				0.0,
+				6.0
+			]
+		},
+		{
+			"type": "RED_SOLDIER",
+			"position": [
+				2.0,
+				6.0
+			]
+		},
+		{
+			"type": "RED_SOLDIER",
+			"position": [
+				4.0,
+				6.0
+			]
+		},
+		{
+			"type": "RED_SOLDIER",
+			"position": [
+				6.0,
+				6.0
+			]
+		},
+		{
+			"type": "RED_SOLDIER",
+			"position": [
+				8.0,
+				6.0
+			]
+		}
+	],
+	"black": [
+		{
+			"type": "BLACK_CHARIOT",
+			"position": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_HORSE",
+			"position": [
+				1.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_ELEPHANT",
+			"position": [
+				2.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_ADVISOR",
+			"position": [
+				3.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_GENERAL",
+			"position": [
+				4.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_ADVISOR",
+			"position": [
+				5.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_ELEPHANT",
+			"position": [
+				6.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_HORSE",
+			"position": [
+				7.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_CHARIOT",
+			"position": [
+				8.0,
+				0.0
+			]
+		},
+		{
+			"type": "BLACK_CANNON",
+			"position": [
+				1.0,
+				2.0
+			]
+		},
+		{
+			"type": "BLACK_CANNON",
+			"position": [
+				7.0,
+				2.0
+			]
+		},
+		{
+			"type": "BLACK_SOLDIER",
+			"position": [
+				0.0,
+				3.0
+			]
+		},
+		{
+			"type": "BLACK_SOLDIER",
+			"position": [
+				2.0,
+				3.0
+			]
+		},
+		{
+			"type": "BLACK_SOLDIER",
+			"position": [
+				4.0,
+				3.0
+			]
+		},
+		{
+			"type": "BLACK_SOLDIER",
+			"position": [
+				6.0,
+				3.0
+			]
+		},
+		{
+			"type": "BLACK_SOLDIER",
+			"position": [
+				8.0,
+				3.0
+			]
+		}
+	]
 }

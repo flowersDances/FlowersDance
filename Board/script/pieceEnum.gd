@@ -27,6 +27,27 @@ enum Side {
 	BLACK,
 }
 
+
+static func piecePrice(piece: Piece) -> int:
+	var score: int = 0
+	if (piece.type == Type.RED_GENERAL): score += 10000
+	if (piece.type == Type.RED_ADVISOR): score += 2
+	if (piece.type == Type.RED_ELEPHANT): score += 2
+	if (piece.type == Type.RED_HORSE): score += 4
+	if (piece.type == Type.RED_CHARIOT): score += 9
+	if (piece.type == Type.RED_CANNON): score += 4
+	if (piece.type == Type.RED_SOLDIER): score += 1
+
+	if (piece.type == Type.BLACK_GENERAL): score -= 10000
+	if (piece.type == Type.BLACK_ADVISOR): score -= 2
+	if (piece.type == Type.BLACK_ELEPHANT): score -= 2
+	if (piece.type == Type.BLACK_HORSE): score -= 4
+	if (piece.type == Type.BLACK_CHARIOT): score -= 9
+	if (piece.type == Type.BLACK_SOLDIER): score -= 4
+	if (piece.type == Type.BLACK_SOLDIER): score -= 1
+		
+	return score
+	
 ## 获取棋子阵容索引
 static func sideIndex(side: String) -> int:
 	match side:
@@ -34,21 +55,21 @@ static func sideIndex(side: String) -> int:
 		"black": return Side.BLACK
 		_:
 			push_error("Invalid side string: " + side)
-			return Side.NONE  # 默认值
+			return Side.NONE # 默认值
 
 ## 获取棋子类型索引
-static func typeIndex(type:String) -> int:
+static func typeIndex(type: String) -> int:
 	match type:
 		'RED_GENERAL': return Type.RED_GENERAL
 		'RED_ADVISOR': return Type.RED_ADVISOR
-		'RED_ELEPHANT':  return Type.RED_ELEPHANT
+		'RED_ELEPHANT': return Type.RED_ELEPHANT
 		'RED_HORSE': return Type.RED_HORSE
 		'RED_CHARIOT': return Type.RED_CHARIOT
 		'RED_CANNON': return Type.RED_CANNON
 		'RED_SOLDIER': return Type.RED_SOLDIER
 
 		'BLACK_GENERAL': return Type.BLACK_GENERAL
-		'BLACK_ADVISOR': return Type.RED_ADVISOR
+		'BLACK_ADVISOR': return Type.BLACK_ADVISOR
 		'BLACK_ELEPHANT': return Type.BLACK_ELEPHANT
 		'BLACK_HORSE': return Type.BLACK_HORSE
 		'BLACK_CHARIOT': return Type.BLACK_CHARIOT
@@ -56,7 +77,7 @@ static func typeIndex(type:String) -> int:
 		'BLACK_SOLDIER': return Type.BLACK_SOLDIER
 		_:
 			push_error("Invalid type string: " + type)
-			return Type.NONE  # 默认值
+			return Type.NONE # 默认值
 
 ## 判断棋子是否为红色
 static func is_red(piece: PieceEnum) -> bool:
@@ -71,11 +92,11 @@ static func is_red(piece: PieceEnum) -> bool:
 	]
 
 ## 棋子名称
-static func pieceName(type:Type) -> String:
+static func pieceName(type: Type) -> String:
 	match type:
 		Type.RED_GENERAL: return "帅"
 		Type.RED_ADVISOR: return "仕"
-		Type.RED_ELEPHANT:  return "相"
+		Type.RED_ELEPHANT: return "相"
 		Type.RED_HORSE: return "马"
 		Type.RED_CHARIOT: return "车"
 		Type.RED_CANNON: return "炮"
@@ -89,4 +110,24 @@ static func pieceName(type:Type) -> String:
 		Type.BLACK_CANNON: return "炮"
 		Type.BLACK_SOLDIER: return "卒"
 		_:
-			return ""  # 默认值
+			return "" # 默认值
+
+## 棋子图片
+static func pieceImg(type: Type) -> Resource:
+	match type:
+		Type.RED_GENERAL: return preload("res://Assets/pieces/red/Chinese-King-Red.png")
+		Type.RED_ADVISOR: return preload("res://Assets/pieces/red/Chinese-Advisor-Red.png")
+		Type.RED_ELEPHANT: return preload("res://Assets/pieces/red/Chinese-Elephant-Red.png")
+		Type.RED_HORSE: return preload("res://Assets/pieces/red/Chinese-Horse-Red.png")
+		Type.RED_CHARIOT: return preload("res://Assets/pieces/red/Chinese-Rook-Red.png")
+		Type.RED_CANNON: return preload("res://Assets/pieces/red/Chinese-Cannon-Red.png")
+		Type.RED_SOLDIER: return preload("res://Assets/pieces/red/Chinese-Pawn-Red.png")
+	
+		Type.BLACK_GENERAL: return preload("res://Assets/pieces/black/Chinese-King-Black.png")
+		Type.BLACK_ADVISOR: return preload("res://Assets/pieces/black/Chinese-Advisor-Black.png")
+		Type.BLACK_ELEPHANT: return preload("res://Assets/pieces/black/Chinese-Elephant-Black.png")
+		Type.BLACK_HORSE: return preload("res://Assets/pieces/black/Chinese-Horse-Black.png")
+		Type.BLACK_CHARIOT: return preload("res://Assets/pieces/black/Chinese-Rook-Black.png")
+		Type.BLACK_CANNON: return preload("res://Assets/pieces/black/Chinese-Cannon-Black.png")
+		Type.BLACK_SOLDIER: return preload("res://Assets/pieces/black/Chinese-Pawn-Black.png")
+	return null
