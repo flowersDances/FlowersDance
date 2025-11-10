@@ -6,7 +6,7 @@ var engine_path: String
 var is_ready: bool = false
 
 
-var process_id: int = -1 # 进程id
+var process_id: int = -1 ## 进程id
 var read_stdout: FileAccess
 var write_stdin: FileAccess
 var read_stdeer: FileAccess
@@ -27,29 +27,13 @@ func start_engine() -> bool:
 
 	#TODO 非windows平台
 
-	#启动进程
-	var pipes = []
-	process_id = OS.create_process(engine_path, [], true)
+	process_id = OS.create_process(engine_path, [], false)
 	if process_id == 0:
 		emit_signal("engine_error", "启动引擎失败")
 		return false
 	print('启动引擎成功：', process_id)
-	# 获取管道信息
-	var temp_commands = "uci\nisready\n"
-	var command_file = "res://PikafishEngine/command.txt"
-	var file: FileAccess = FileAccess.open(command_file, FileAccess.WRITE)
-	if file:
-		file.store_string(temp_commands) # 指令存储到文件中
-		file.close()
-		print("创建临时指令文件：", command_file)
-	else:
-		emit_signal("engine_err", "指令文件创建失败")
-
 	# 执行引擎
-	var output := []
-	var arguments := []
 	send_commands_to_engine(["uci", "isready"])
-
 	return true
 
 
@@ -61,9 +45,8 @@ func send_commands_to_engine(commands: PackedStringArray) -> void:
 
 func _execute_commands(commands: PackedStringArray) -> void:
 	var output := []
-	var arguments := []
+	var command_file="E:\\MyProject\\Godot\\demo\\ChineseChess\\PikafishEngine\\command.txt"
 
-	var command_file="E:/MyProject/Godot/demo/ChineseChess/PikafishEngine/command.txt"
 	var file = FileAccess.open(command_file, FileAccess.WRITE)
 	if file:
 		for command in commands:
@@ -71,30 +54,32 @@ func _execute_commands(commands: PackedStringArray) -> void:
 		file.close()
 	print("命令写入临时文件: ", command_file)
 
-	var system_command = 'type "%s" | "%s"' % [command_file, engine_path]
-	var exit_code = OS.execute("cmd", ["/c", system_command], output, true)
+	var system_command = 'type %s | %s' % [command_file, engine_path]
+	print("执行系统命令: ", system_command)
 
-	## 标准执行
-	## "uci", "isready", "quit" | & "E:\MyProject\Godot\demo\皮卡鱼 20250627\pikafish-avx2.exe"
+	OS.execute("cmd", ["/c", system_command], output, true) # 最后一个参数表示打印错误打印输出
 
+	# 空闲调用打印引擎输出
+	call_deferred("_process_engine_output", output)
 
-	print("引擎退出代码:", exit_code)
-	print("引擎输出：", output)
-
-	# call_deferred("_process_engine_output", output)
-
+## 引擎输出处理
 func _process_engine_output(output: Array) -> void:
-	for line in output:
-		line = line.String()
-		if line == "":
-			continue
-		print("引擎输出:", line)
+	for chunk in output:
+		var lines = chunk.strip_edges().split("\n")
 
-		if line == "ulock":
-			is_ready = true
-			engine_ready.emit("engine_ready")
-		elif line == "readok":
-			print("引擎准备就绪")
+		for raw_line in lines:
+			var line = raw_line.strip_edges().replace("\r", "")
+			if line == "":
+				continue
+			print("引擎输出:", line)
+
+			if line == "uciok":
+				is_ready = true
+				print("UCI协议握手完成")
+				engine_ready.emit("engine_ready")
+			elif line == "readyok":
+				print("引擎准备就绪")
+
 
 func set_position(fen: String, moves: PackedStringArray = []) -> void:
 	pass
