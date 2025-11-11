@@ -122,3 +122,23 @@ static func pieceImg(type: Type) -> Resource:
 		Type.BLACK_CANNON: return preload("res://Assets/pieces/black/Chinese-Cannon-Black.png")
 		Type.BLACK_SOLDIER: return preload("res://Assets/pieces/black/Chinese-Pawn-Black.png")
 	return null
+
+## FEN字符串映射棋子类型
+static func fenToPieceType(type: Type) -> String:
+	match type:
+		Type.RED_GENERAL: return "K"
+		Type.RED_ADVISOR: return "A"
+		Type.RED_ELEPHANT: return "E"
+		Type.RED_HORSE: return "H"
+		Type.RED_CHARIOT: return "R"
+		Type.RED_CANNON: return "C"
+		Type.RED_SOLDIER: return "P"
+	
+		Type.BLACK_GENERAL: return "k"
+		Type.BLACK_ADVISOR: return "a"
+		Type.BLACK_ELEPHANT: return "e"
+		Type.BLACK_HORSE: return "h"
+		Type.BLACK_CHARIOT: return "r"
+		Type.BLACK_CANNON: return "c"
+		Type.BLACK_SOLDIER: return "p"
+	return ""

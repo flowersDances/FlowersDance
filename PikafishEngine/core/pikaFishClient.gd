@@ -1,15 +1,11 @@
 extends Node
 class_name PikaFishClient
-
-# var pikafish_process: Process
+## 引擎地址
 var engine_path: String
+## 引擎是否就绪
 var is_ready: bool = false
 
-
 var process_id: int = -1 ## 进程id
-var read_stdout: FileAccess
-var write_stdin: FileAccess
-var read_stdeer: FileAccess
 
 signal engine_ready()
 signal engine_error(message)
