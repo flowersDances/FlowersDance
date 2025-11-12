@@ -1,8 +1,9 @@
 extends Node2D
 class_name Pieces
 
-var children: Array[Piece] = [] ## 棋子对象数组
+var children: Array[Piece] ## 棋子对象数组
 
+var fen_str:String=""
 ## 初始化加载
 func _ready():
 	GlobalSignals.boardManagerSignal.inited_pieces_signal.connect(_on_add_pieces_child)
@@ -14,8 +15,8 @@ func _on_add_pieces_child(pieceArr: Array[Piece]) -> void:
 	for piece in pieceArr: 
 		add_child(piece)
 		children.append(piece)
-	# 生成FEN字符串
-	handle_fen_char(pieceArr)
+	fen_str=get_fen_str()
+	print("fen",fen_str)
 		
 # 棋盘大小发生变化 更新棋子位置
 func _on_update_piece_pos_for_board() -> void:
@@ -27,28 +28,24 @@ func _on_update_piece_pos_for_board() -> void:
 			children.append(child)
 
 
-func initFenStr()->String: # rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR
-	var fenStr:String=""
-	for x in GlobalCommon.board_rows:
-		if x!=0 or x!= GlobalCommon.board_rows: fenStr+="/"
-		for y in GlobalCommon.board_cols:
-			fenStr+= "1"		
-	return fenStr
-
-
-
-func handle_fen_char(pieceArr: Array[Piece]) -> void:
-	var newStr:String=""
-
-	for x in range(0,9):
-		newStr+="/" if x>0 else ""
-		for y in range(0,8):
-			var index := pieceArr.find_custom(func(piece:Piece)->bool:
-				return piece.pos_code==x*y+x
-			)
-			if index!=-1:
-				var piece:Piece=pieceArr[index]
-				newStr+=piece.fen_char
-			else:
-				newStr+=""
-	print("生成FEN字符串:", newStr)
+func get_fen_str() -> String:
+	var fen_parts: Array[String] = []
+	for row in range(GlobalCommon.board_rows): # 10行
+		var empty_count: int = 0
+		var row_str: String = ""
+		for col in range(GlobalCommon.board_cols): # 9列
+			var piece_found: bool = false
+			for piece in children:
+				if piece.board_position == Vector2i(col, row) and not piece.is_dead:
+					if empty_count > 0:
+						row_str += str(empty_count)
+						empty_count = 0
+					row_str += piece.fenChar
+					piece_found = true
+					break
+			if not piece_found:
+				empty_count += 1
+		if empty_count > 0:
+			row_str += str(empty_count)
+		fen_parts.append(row_str)
+	return "/".join(fen_parts)

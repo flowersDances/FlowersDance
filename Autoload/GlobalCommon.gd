@@ -1,11 +1,13 @@
 extends Node
 
-var board_cols: int = 8 ## 8列
-var board_rows: int = 9 ## 9行
+var board_cols: int = 9 ## 9列
+var board_rows: int = 10 ## 10行
 var cell_size # 棋盘网格大小
 var board_background_color: Color = Color.BISQUE # 棋盘背景颜色
 var board_origin: Vector2 # 棋盘偏移
 var board_scale: float = 1 # 棋盘缩放倍率
+var halfmove_clock = 0   # 半回合计数（用于自然限着）
+var fullmove_number= 0   # 完整回合数
 
 func _ready() -> void:
 	GlobalSignals.boardSignal.board_cell_changed_signal.connect(_on_board_cell_changed)

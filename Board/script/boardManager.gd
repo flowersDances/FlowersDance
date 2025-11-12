@@ -40,6 +40,6 @@ func _add_pieces_child() -> Array[Piece]:
 			# 添加偏移量
 			piece.position = piece.position
 			piece.fenChar= PieceEnum.fenToPieceType(piece.piece_type)
-			piece.get_pos_code() # 计算位置编码
+			piece.pos_code = piece.get_pos_code() # 计算位置编码
 			pieces.append(piece)
 	return pieces
