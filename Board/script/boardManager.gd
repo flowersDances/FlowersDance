@@ -4,9 +4,7 @@ class_name BoardManager ## 棋盘管理器
 var init_board: Resource # 棋子初始布局资源
 var init_board_data: Dictionary # 棋子初始布局数据
 
-var piece_scene: PackedScene ## 棋子场景
-
-var init_board_fen_pos: String = ""
+var piece_scene: PackedScene # 棋子场景
 
 func _init():
 	init_board = preload("res://Board/resource/normal_postion.json")
@@ -44,26 +42,4 @@ func _add_pieces_child() -> Array[Piece]:
 			piece.fenChar= PieceEnum.fenToPieceType(piece.piece_type)
 			piece.get_pos_code() # 计算位置编码
 			pieces.append(piece)
-	
-	# 获取添加完后的棋子fen字符串
-	init_board_fen_pos = generateFEN(pieces)
-	print("初始FEN位置字符串：", init_board_fen_pos)
 	return pieces
-
-
-func generateFEN(pieces: Array[Piece]) -> String:
-	var fen: String = ""
-	# 按位置编码排序
-	pieces.sort_custom(func(a: Piece, b: Piece) -> int:
-		return a.pos_code - b.pos_code
-	)
-	for x in GlobalCommon.board_rows:
-		for y in GlobalCommon.board_cols:
-			# 查询该位置是否有棋子
-			var tarPiece:Piece = GlobalCommon.find_piece_by_board_pos(x, y, pieces)
-			if tarPiece:
-				fen += tarPiece.fenChar
-			else:
-				fen += '1' # 空格用1表示
-	return fen
-

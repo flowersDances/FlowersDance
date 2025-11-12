@@ -34,17 +34,15 @@ func _on_scale(scaleValue: float) -> void:
 
 ## 在棋盘中查找棋子
 func find_piece_by_board_pos(x: int, y: int, pieces: Array[Piece]) -> Piece:
-	var tar_pos_code: int = GlobalCommon.board_cols * x + y
+	var tar_pos_code: int = y + board_cols * x
 	if pieces.size() == 0:
 		return null
-	var index = pieces.bsearch_custom(tar_pos_code, func(target_piece: Piece, piece: Piece):
-		if target_piece.pos_code < piece.pos_code:
-			return -1
-		elif target_piece.pos_code > piece.pos_code:
-			return 1
-		else:
-			return 0
+	pieces.sort_custom(func(a: Piece, b: Piece) -> int:
+		return a.pos_code - b.pos_code
 	)
-	if index < pieces.size() and pieces[index].pos_code == tar_pos_code:
-		return pieces[index]
+	for piece in pieces:
+		if piece.pos_code > tar_pos_code:
+			return null
+		if piece.pos_code == tar_pos_code:
+			return piece
 	return null
