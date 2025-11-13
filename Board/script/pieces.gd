@@ -3,7 +3,6 @@ class_name Pieces
 
 var children: Array[Piece] ## 棋子对象数组
 
-var fen_str:String=""
 ## 初始化加载
 func _ready():
 	GlobalSignals.boardManagerSignal.inited_pieces_signal.connect(_on_add_pieces_child)
@@ -15,10 +14,8 @@ func _on_add_pieces_child(pieceArr: Array[Piece]) -> void:
 	for piece in pieceArr: 
 		add_child(piece)
 		children.append(piece)
-	fen_str=get_fen_str()
-	print("fen",fen_str)
 		
-# 棋盘大小发生变化 更新棋子位置
+## 棋盘大小发生变化 更新棋子位置
 func _on_update_piece_pos_for_board() -> void:
 	children.clear()
 	for child in get_children():
@@ -27,7 +24,7 @@ func _on_update_piece_pos_for_board() -> void:
 			child.scale = Vector2(GlobalCommon.board_scale, GlobalCommon.board_scale)
 			children.append(child)
 
-
+## 生成当前棋盘的FEN字符串
 func get_fen_str() -> String:
 	var fen_parts: Array[String] = []
 	for row in range(GlobalCommon.board_rows): # 10行
