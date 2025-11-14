@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://d26133gomodnk"]
 
-[ext_resource type="Script" uid="uid://cvdw8xs4igoo3" path="res://Board/scene/grid_point.gd" id="2_a8887"]
+[ext_resource type="Script" uid="uid://cvdw8xs4igoo3" path="res://Board/script/grid_point.gd" id="2_a8887"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gtxt4"]
 radius = 20.0

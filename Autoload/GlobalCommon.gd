@@ -1,7 +1,7 @@
 extends Node
 
-var board_cols: int = 8 ## 9列
-var board_rows: int = 9 ## 10行
+var board_cols: int = 9 ## 9列
+var board_rows: int = 10 ## 10行
 var cell_size # 棋盘网格大小
 var board_background_color: Color = Color.BISQUE # 棋盘背景颜色
 var board_origin: Vector2 # 棋盘偏移
@@ -32,7 +32,6 @@ func _on_scale(scaleValue: float) -> void:
 	board_scale = scaleValue
 	# 更新棋子位置
 	GlobalSignals.boardManagerSignal.piece_position_update_signal.emit()
-
 
 ## 在棋盘中查找棋子
 func find_piece_by_board_pos(x: int, y: int, pieces: Array[Piece]) -> Piece:

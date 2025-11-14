@@ -59,8 +59,8 @@ func calculate_cell_size():
 	if default_cell_size == 0: default_cell_size=cell_size
 	
 	# 更新棋盘尺寸
-	board_width = cell_size * board_cols
-	board_height = cell_size * board_rows
+	board_width = cell_size * (board_cols-1)
+	board_height = cell_size * (board_rows-1)
 	
 	# 更新原点位置
 	origin = get_board_origin()
@@ -88,14 +88,14 @@ func draw_grid_lines():
 	var line_width = max(1.0, cell_size * 0.03)  # 线宽随棋盘缩放
 	
 	# 绘制横线
-	for row in range(board_rows + 1):
+	for row in board_rows:
 		var y = origin.y + row * cell_size
 		var start_x = origin.x
 		var end_x = origin.x + board_width
 		draw_line(Vector2(start_x, y), Vector2(end_x, y), line_color, line_width)
 	
 	# 绘制竖线
-	for col in range(board_cols + 1):
+	for col in board_cols:
 		var x = origin.x + col * cell_size
 		
 		# 完整竖线（除了河界部分）
