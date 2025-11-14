@@ -1,7 +1,7 @@
 extends Node
 
-var board_cols: int = 9 ## 9列
-var board_rows: int = 10 ## 10行
+var board_cols: int = 8 ## 9列
+var board_rows: int = 9 ## 10行
 var cell_size # 棋盘网格大小
 var board_background_color: Color = Color.BISQUE # 棋盘背景颜色
 var board_origin: Vector2 # 棋盘偏移

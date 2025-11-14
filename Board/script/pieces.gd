@@ -3,13 +3,24 @@ class_name Pieces
 
 var children: Array[Piece] ## 棋子对象数组
 
+@onready var empty_point_resource:PackedScene=preload("res://Board/scene/grid_point.tscn")
+var empty_count
 ## 初始化加载
 func _ready():
+	empty_count=empty_point_resource.instantiate()
 	GlobalSignals.boardManagerSignal.inited_pieces_signal.connect(_on_add_pieces_child)
 	GlobalSignals.boardManagerSignal.piece_position_update_signal.connect(_on_update_piece_pos_for_board)
 
 # 接受信号添加棋子对象
 func _on_add_pieces_child(pieceArr: Array[Piece]) -> void:
+	# 棋盘添加可以点击的点
+	for y in GlobalCommon.board_cols:
+		for x in GlobalCommon.board_rows:
+			add_child(empty_count)
+			empty_count.position=GlobalCommon.get_world_position(Vector2i(x,y))
+
+
+	# 棋盘添加可以点击的棋子
 	children.clear()
 	for piece in pieceArr: 
 		add_child(piece)

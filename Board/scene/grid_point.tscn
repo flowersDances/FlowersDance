@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://d26133gomodnk"]
+
+[ext_resource type="Script" uid="uid://cvdw8xs4igoo3" path="res://Board/scene/grid_point.gd" id="2_a8887"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gtxt4"]
+radius = 20.0
+
+[node name="Piece" type="Node2D"]
+script = ExtResource("2_a8887")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="TextureButton" type="TextureButton" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_gtxt4")

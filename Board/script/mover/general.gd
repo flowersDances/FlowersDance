@@ -1,2 +1,0 @@
-extends Mover
-class_name GeneralMover
