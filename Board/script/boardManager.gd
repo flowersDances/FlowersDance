@@ -3,7 +3,6 @@ class_name BoardManager ## 棋盘管理器
 
 var init_board: Resource # 棋子初始布局资源
 var init_board_data: Dictionary # 棋子初始布局数据
-
 var piece_scene: PackedScene # 棋子场景
 
 func _init():
@@ -39,6 +38,7 @@ func _add_pieces_child() -> Array[Piece]:
 			piece.fenChar = PieceEnum.fenToPieceType(piece.piece_type)
 			# 添加偏移量
 			piece.position = piece.position
+			piece.is_dead = false # 未被吃掉
 			piece.fenChar= PieceEnum.fenToPieceType(piece.piece_type)
 			piece.pos_code = piece.get_pos_code() # 计算位置编码
 			pieces.append(piece)

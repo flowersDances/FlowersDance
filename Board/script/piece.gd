@@ -27,3 +27,8 @@ func _on_texture_button_pressed() -> void:
 ## 获取位置编码
 func get_pos_code() -> int:
 	return board_position.y + GlobalCommon.board_cols * board_position.x
+
+func died() -> void:
+	is_dead = true
+	print(fenChar,"被吃掉")
+	queue_free()
