@@ -22,7 +22,7 @@ func move_to(new_board_position:Vector2i):
 	position = GlobalCommon.get_world_position(board_position)
 
 func _on_texture_button_pressed() -> void:
-	print("点击",fenChar,"位置:",board_position)
+	print_debug("点击",fenChar,"位置:",board_position)
 
 ## 获取位置编码
 func get_pos_code() -> int:
@@ -30,5 +30,5 @@ func get_pos_code() -> int:
 
 func died() -> void:
 	is_dead = true
-	print(fenChar,"被吃掉")
+	print_debug(fenChar,"被吃掉")
 	queue_free()

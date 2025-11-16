@@ -7,7 +7,7 @@ func _ready() -> void:
 	GlobalSignals.boardManagerSignal.inited_pieces_signal.connect(_on_add_pieces_child)
 
 func _on_add_pieces_child(pieceArr: Array[Piece]) ->void:
-	print("网格脚本收到消息")
+	print_debug("网格脚本收到消息")
 	# 棋盘添加可以点击的点
 	for x in GlobalCommon.board_cols:
 		for y in GlobalCommon.board_rows:

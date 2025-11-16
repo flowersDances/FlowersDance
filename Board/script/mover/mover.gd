@@ -48,7 +48,7 @@ func move_piece(form: Vector2i, to: Vector2i, piece: Piece) -> bool:
 
 ## 棋盘点点击响应
 func _on_board_grid_point_clicked(board_pos: Vector2i) -> void:
-	print("点击棋盘位置:", board_pos)
+	print_debug("点击棋盘位置:", board_pos)
 	var click_piece: Piece = GlobalCommon.pieces.get_piece_at_position(board_pos)
 	if click_piece:
 		# 检查是否是己方棋子

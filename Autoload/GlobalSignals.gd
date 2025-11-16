@@ -2,12 +2,10 @@ extends Node ## 全局信号
 
 var boardManagerSignal:BoardManagerSignal
 var boardSignal:BoardSignal
-var pieceManagerSignal:PieceManagerSignal
 
 func _ready() -> void:
 	boardManagerSignal = BoardManagerSignal.new()
 	boardSignal = BoardSignal.new()
-	pieceManagerSignal = PieceManagerSignal.new()
 
 ## 棋盘信号
 class BoardSignal:
@@ -26,7 +24,5 @@ class BoardManagerSignal:
 	signal inited_pieces_signal(piece:Array[Piece]) ## 棋子初始化完成信号
 	@warning_ignore("unused_signal")
 	signal piece_position_update_signal() ## 更新棋子位置
-
-## 棋子管理类信号
-class PieceManagerSignal: 
-	signal piece_selected_signal(piece:Piece) ## 棋子被选中信号
+	@warning_ignore("unused_signal")
+	signal send_fen_string_signal(fen_str:String) ## 发送FEN字符串

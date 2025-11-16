@@ -16,7 +16,6 @@ func _ready() -> void:
 	GlobalSignals.boardSignal.board_cell_changed_signal.connect(_on_board_cell_changed)
 	GlobalSignals.boardSignal.board_origin_signal.connect(_on_board_origin)
 	GlobalSignals.boardSignal.board_scale_changed.connect(_on_scale)
-	GlobalSignals.pieceManagerSignal.piece_selected_signal.connect(_on_piece_selected_signal)
 	change_side() # 初始化当前走棋方
 ## 接收网格大小更新
 func _on_board_cell_changed(board_cell_size: float) -> void:
@@ -30,43 +29,24 @@ func _on_board_origin(origin: Vector2) -> void:
 ## 棋盘坐标转为世界坐标
 func get_world_position(board_pos: Vector2i) -> Vector2:
 	return board_origin + Vector2(board_pos.x * cell_size, board_pos.y * cell_size)
-
+## 缩放棋盘大小
 func _on_scale(scaleValue: float) -> void:
 	board_scale = scaleValue
 	# 更新棋子位置
 	GlobalSignals.boardManagerSignal.piece_position_update_signal.emit()
-
-## 在棋盘中查找棋子
-func find_piece_by_board_pos(x: int, y: int, pieces: Array[Piece]) -> Piece:
-	var tar_pos_code: int = y + board_cols * x
-	if pieces.size() == 0:
-		return null
-	pieces.sort_custom(func(a: Piece, b: Piece) -> int:
-		return a.pos_code - b.pos_code
-	)
-	for piece in pieces:
-		if piece.pos_code > tar_pos_code:
-			return null
-		if piece.pos_code == tar_pos_code:
-			return piece
-	return null
-
-func _on_piece_selected_signal(piece: Piece) -> void:
-	print("全局收到棋子选中信号:", piece)
-	from_piece = piece
-
 ## 切换走棋方
 func change_side() -> void:
 	if current_side == PieceEnum.Side.RED:
 		current_side = PieceEnum.Side.BLACK
 		## 发送fen字符串更新信号
-		print("切换到黑方走棋")
-		print("当前FEN:",pieces.get_fen_str())
-		
+		print_debug("切换到黑方走棋")
+		var fen_str:String=pieces.get_fen_str()
+		fen_str=fen_str+" "+"w"+" - -"+" 0"+" "+str(fullmove_number)
+		print_debug("完整FEN:",fen_str)
+		GlobalSignals.boardManagerSignal.send_fen_string_signal.emit(fen_str)
 		halfmove_clock += 1
 		fullmove_number += 1
 	else:
 		current_side = PieceEnum.Side.RED
-		print("切换到红方走棋")
+		print_debug("切换到红方走棋")
 		halfmove_clock += 1
-
